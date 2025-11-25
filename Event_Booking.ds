@@ -1,0 +1,993 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst39
+ * Generated on : 25-Nov-2025 20:54:30
+ * Version      : 1.0
+ */
+ application "Event Booking"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Event
+		{
+			success message = "Event Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Event_Name
+			(
+    			type = text
+				displayname = "Event Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Event_Date
+			(
+    			type = date
+				displayname = "Registration Start Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Event_End_Date
+			(
+    			type = date
+				displayname = "Registration End Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Event_Date1
+			(
+    			type = date
+				displayname = "Event Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+				maxchar = 4
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price_Per_Guest
+			(
+				displayname = "Price Per Guest"
+				type = INR
+				format = commadotindian
+				initial value = 0
+				maxchar = 5
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Event_ID
+			(
+    			type = text
+				displayname = "Event ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Registration
+		{
+			success message = "Registration Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Registration_Number
+			(
+    			type = text
+				displayname = "Registration Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname =""
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname =""
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname =""
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+    			defaultcountry="in"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			QR_Code
+			(
+				type = qrcode
+				displayname = "QR Code"
+				value = "${Payment_Status}"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Event_Name
+			(
+				type = picklist	
+				displayname = "Event Name"
+				values  = Event[Guest_Limit > 0 && Event_End_Date != zoho.currentdate].ID
+    			displayformat = [Event_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Event_Date
+			(
+    			type = date
+				displayname = "Event Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Number_Of_Guest
+			(
+				type = number
+				displayname = "Number Of Guest"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			price
+			(
+				displayname = "Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Payment_Mode
+			(
+				type = radiobuttons
+				displayname = "Payment Mode"
+				maxchar = 100
+				values = {"Online","Offline"}
+				layout = 2
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = radiobuttons
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Paid","Not Paid"}
+				initial value = "Not Paid"
+				layout = 2
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Events
+		{
+			displayName = "All Events"
+			show all rows from Event    
+			(
+				Event_Name as "Event Name"
+				Event_Date as "Registration Start Date"
+				Guest_Limit as "Guest Limit"
+				Event_End_Date as "Registration End Date"
+				Price_Per_Guest as "Price Per Guest"
+				Event_ID as "Event ID"
+				Auto_Number as "Auto Number"
+				Event_Date1 as "Event Date"
+			)
+		}
+		default list All_Registrations
+		{
+			displayName = "All Registrations"
+			show all rows from Registration    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Event_Name as "Event Name"
+				Event_Date as "Event Date"
+				Registration_Number as "Registration Number"
+				Number_Of_Guest as "Number Of Guest"
+				Guest_Limit as "Guest Limit"
+				Email
+				price as "Price"
+				Payment_Mode as "Payment Mode"
+				Payment_Status as "Payment Status"
+				QR_Code as "QR Code"
+				Date_field as "Date"
+			)
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 int Neg_validation(int Number)
+                 {
+                 	var = input.Number.abs();
+                 	return var;
+                 }
+			 }
+		 }
+		workflow
+		{
+		form
+		{
+			add_date as "add date"
+			{
+				type =  form
+				form = Registration
+				record event = on add or edit
+
+				on user input of Event_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Event_Name != null)
+										{
+											fetching = Event[ID == input.Event_Name];
+											input.Event_Date = fetching.Event_Date1;
+											input.Guest_Limit = fetching.Guest_Limit;
+										}
+										else
+										{
+											input.Number_Of_Guest = null;
+											input.Guest_Limit = null;
+											input.Event_Date = null;
+										}
+						)
+					}
+				}
+
+			}
+			Generating_regID as "Generating regID"
+			{
+				type =  form
+				form = Registration
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											count = Registration.count();
+										var = 100 + count;
+										var1 = "EREG - " + var.toString();
+										input.Registration_Number = var1;
+						)
+					}
+				}
+
+			}
+			GuestLimit as "GuestLimit"
+			{
+				type =  form
+				form = Registration
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Event_Name != null)
+										{
+											fetching = Event[Event_Name == input.Event_Name.Event_Name];
+											fetching.Guest_Limit=fetching.Guest_Limit - input.Number_Of_Guest;
+										}
+										else
+										{
+											input.Number_Of_Guest = null;
+										}
+										input.Payment_Status = "Paid";
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											sendmail
+										[
+											from :zoho.adminuserid
+											to :input.Email
+											subject :"Event Ticket Confirmation"
+											message :"<html><body> <div style='font-family: Arial; background:#f2f4f7; padding:20px;'> <div style='width:350px; background:#fff; padding:20px; border-radius:10px; margin:auto; border-left:6px solid #4A7BFF;'> <h2 style='margin:0; font-size:22px;'>Event Booking Ticket</h2><hr style='border:0; height:1px; background:#ddd; margin:12px 0;'><p><b>Event Name:</b> " + input.Event_Name.Event_Name + "</p><p><b>No. of Guests:</b> " + input.Number_Of_Guest + "</p> <p><b>Price:</b> ₹" + input.price + "</p><p><b>Register Number:</b> " + input.Registration_Number + "</p> <p>" + input.QR_Code + "</div> </div></body></html>"
+										]
+						)
+					}
+				}
+
+			}
+			guestLimit1 as "guestLimit"
+			{
+				type =  form
+				form = Registration
+				record event = on add or edit
+
+				on user input of Guest_Limit
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// if(input.Guest_Limit > input.Number_Of_Guest || input.Guest_Limit >= 0)
+										// {
+										// 	alert "No Seats Available";
+										// }
+						)
+					}
+				}
+
+			}
+			guest as "guest"
+			{
+				type =  form
+				form = Registration
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Event_Name != null)
+										{
+											if(input.Guest_Limit < input.Number_Of_Guest)
+											{
+												alert "Available seats are " + input.Guest_Limit;
+												cancel submit;
+											}
+										}
+										else
+										{
+											input.Number_Of_Guest = null;
+											input.Guest_Limit = null;
+											input.Event_Date = null;
+										}
+						)
+					}
+				}
+
+			}
+			Negative_validation as "Negative validation"
+			{
+				type =  form
+				form = Registration
+				record event = on add
+
+				on user input of Number_Of_Guest
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Number_Of_Guest < 0)
+										{
+											input.Number_Of_Guest = thisapp.Neg_validation(input.Number_Of_Guest);
+										}
+										fetching = Event[ID == input.Event_Name];
+										if(input.Number_Of_Guest != null && fetching.Event_Name != null)
+										{
+											input.price = input.Number_Of_Guest * fetching.Price_Per_Guest;
+										}
+										else
+										{
+											input.price = null;
+											input.Number_Of_Guest = null;
+										}
+						)
+					}
+				}
+
+			}
+			Hide_and_Disable as "Hide and Disable"
+			{
+				type =  form
+				form = Registration
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Guest_Limit;
+					}
+					actions 
+					{
+						disable Date_field,price,Registration_Number,Event_Date,Payment_Status;
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+		batchworkflow
+		{
+			invite
+			{
+    			display name = "invite"
+    			type = batchworkflow
+    			form = Registration
+    			event = "On Schedule"
+    			start = "03-Sep-2025 12:50:00"
+    			frequency = once
+    			batch size = 1000
+    			status = active
+    			on execute 
+    			{
+					actions 
+					{
+						custom deluge script
+						(
+											sendmail
+										[
+											from :zoho.adminuserid
+											to :input.Email
+											subject :"Event Invitation"
+											message :"Dear " + input.Name + " Yor are invited for " + input.Event_Name.Event_Name + " on " + input.Event_Date
+										]
+						)
+					}
+    			}
+			}
+		}
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			image = "image_1764084244470.jpeg"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Event
+			{
+				label placement = left
+			}
+			form Registration
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Events
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Event_Name as "Event Name"
+								Event_Date as "Registration Start Date"
+								Guest_Limit as "Guest Limit"
+								Event_End_Date as "Registration End Date"
+								Price_Per_Guest as "Price Per Guest"
+								Event_ID as "Event ID"
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Event_Name as "Event Name"
+								Event_Date as "Registration Start Date"
+								Guest_Limit as "Guest Limit"
+								Event_End_Date as "Registration End Date"
+								Price_Per_Guest as "Price Per Guest"
+								Event_ID as "Event ID"
+								Auto_Number as "Auto Number"
+								Event_Date1 as "Event Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Registrations
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Event_Name as "Event Name"
+								Event_Date as "Event Date"
+								Registration_Number as "Registration Number"
+								Number_Of_Guest as "Number Of Guest"
+								Guest_Limit as "Guest Limit"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Event_Name as "Event Name"
+								Event_Date as "Event Date"
+								Registration_Number as "Registration Number"
+								Number_Of_Guest as "Number Of Guest"
+								Guest_Limit as "Guest Limit"
+								Email
+								price as "Price"
+								Payment_Mode as "Payment Mode"
+								Payment_Status as "Payment Status"
+								QR_Code as "QR Code"
+								Date_field as "Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+					form  Event
+					{
+						icon = "location-appointment"
+					}
+					report All_Events
+					{
+						icon = "tech-desktop"
+					}
+					form  Registration
+					{
+						icon = "design-window-paragraph"
+					}
+					report All_Registrations
+					{
+						icon = "tech-desktop"
+					}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 4
+			font = "lato"
+			color options
+			{
+				color = "2"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Event
+			{
+				label placement = auto
+			}
+			form Registration
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Event
+			{
+				label placement = auto
+			}
+			form Registration
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
